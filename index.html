@@ -165,6 +165,7 @@ main.addEventListener('click',ev=>{
  f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0&start=${b.dataset.t}`;
  f.title='영상 재생';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
  f.referrerPolicy='strict-origin-when-cross-origin';
+ main.querySelectorAll('.player').forEach(q=>{q._cover??=q.innerHTML;if(q!==p&&q.querySelector('iframe'))q.innerHTML=q._cover});
  p.replaceChildren(f);p.scrollIntoView({block:'nearest'});
 });
 document.getElementById('nav').innerHTML=sections.map(s=>`<a href="#${s.id}">${e(s.title)}</a>`).join('');
